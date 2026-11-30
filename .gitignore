@@ -1,0 +1,25 @@
+# Only data provenance and licensing belong in the repository.
+/data/*
+!/data/README.md
+!/data/license.txt
+
+# Outputs from independently running the numbered stages.
+/results/
+
+# Python environments and caches.
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.venv*/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor and operating-system files.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

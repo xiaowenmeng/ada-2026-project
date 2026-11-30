@@ -1,0 +1,8 @@
+﻿Metric,2022-10-23,2022-10-24
+Orders,"75,073","64,706"
+M4 MAE (min),6.294,5.808
+M4 RMSE (min),8.412,7.422
+M4 ACC@10 (%),80.780,83.819
+M4 Bias (min),-1.338,0.065
+Offset MAE (min),6.576,6.329
+M4 MAE reduction versus offset (s),16.95,31.23

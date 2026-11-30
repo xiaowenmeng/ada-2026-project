@@ -1,0 +1,4 @@
+﻿Feature group,Inputs,Main models
+D,"recorded courier-to-merchant distance, merchant-to-customer distance",M1: Ridge-D; M2: LightGBM-D
+C,"D + sine of acceptance time, cosine of acceptance time, area, order age",M3: Ridge-C; M4: LightGBM-C
+H,C + prior-dispatch indicator,S1: supplementary history model

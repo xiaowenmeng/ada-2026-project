@@ -1,0 +1,3 @@
+﻿Group,N,Raw MAE (min),Nonnegative MAE (min),Offset MAE (min),M4 MAE (min)
+p_i < 0,129,44.21,26.38,26.38,7.83
+p_i >= 0,"139,650",9.60,9.60,6.44,6.07

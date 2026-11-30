@@ -1,0 +1,6 @@
+﻿Comparison,MAE reduction (s),Relative MAE reduction (\%),ACC@10 change (pp)
+"M4 vs M3: same context, different model",29.55,7.51,3.108
+M3 vs M1: context for Ridge,10.36,2.56,0.830
+"M4 vs M2: context, separate selection",36.96,9.21,3.836
+"M4 vs D_fixed: context, fixed settings",37.43,9.32,3.846
+S1 vs M4: prior-dispatch indicator,0.082,0.0225,0.027

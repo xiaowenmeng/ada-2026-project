@@ -1,0 +1,8 @@
+﻿Stage,Excluded,Retained
+Raw dispatch attempts,---,"654,343"
+Reservations,"24,109","630,234"
+Not accepted,"83,869","546,365"
+Invalid acceptance or arrival,1,"546,364"
+Acceptance outside the window,62,"546,302"
+Training label unavailable before next stage,338,"545,964"
+Validation label unavailable before next stage,407,"545,557"

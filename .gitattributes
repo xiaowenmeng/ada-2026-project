@@ -1,0 +1,2 @@
+# Preserve source-file bytes independently of core.autocrlf.
+* -text
