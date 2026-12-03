@@ -1,4 +1,4 @@
-"""Generate the ten paper tables as CSV files from analysis outputs.
+"""Generate paper tables, including the supplementary context ablation.
 
 OpenAI Codex assisted with implementation.
 """
@@ -15,7 +15,7 @@ from common.io import read_json
 from common.data_preparation import FEATURE_GROUPS
 
 
-def generate(destination):
+def generate(destination, ablation_dir=None):
     destination.mkdir(parents=True, exist_ok=True)
 
     def csv(path):
@@ -263,10 +263,20 @@ def generate(destination):
         ],
         rows,
     )
-    print(f"Generated ten tables in {destination}")
+    ablation_dir = ablation_dir or ROOT / "results/context_ablation"
+    pd.read_csv(ablation_dir / "results/table_d1.csv", dtype=str).to_csv(
+        destination / "table_d1.csv", index=False, encoding="utf-8-sig"
+    )
+    print(f"Generated eleven tables in {destination}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "figures/tables")
-    generate(parser.parse_args().output_dir.resolve())
+    parser.add_argument(
+        "--ablation-dir",
+        type=Path,
+        help="Stage 08 output directory; default: results/context_ablation.",
+    )
+    args = parser.parse_args()
+    generate(args.output_dir.resolve(), args.ablation_dir)

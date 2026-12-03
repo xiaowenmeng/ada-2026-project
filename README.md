@@ -11,15 +11,23 @@ python -m pip install -r requirements.txt
 python code/run_all.py
 ```
 
-The runner obtains and verifies the official data, then prepares the sample, trains models, evaluates predictions and produces the paper's figures and tables. For offline use, first run `python code/01_get_data.py --input path/to/official.zip`; the official CSV is also accepted.
+The runner obtains and verifies the official data, then prepares the sample, trains models, evaluates predictions, runs the supplementary context ablation, and produces the paper's figures and tables. For offline use, first run `python code/01_get_data.py --input path/to/official.zip`; the official CSV is also accepted.
 
-Each run writes its outputs to a new directory under `data/runs/<timestamp>/`. Within that directory, overall test metrics are saved to `results/test/overall_metrics_common.csv`, the four paper figures to `figures/`, and the ten tables as CSV files to `figures/tables/`. Use `--output-dir path/to/new_run` to choose another new directory; existing runs are preserved.
+Each run writes its outputs to a new directory under `data/runs/<timestamp>/`. Within that directory, overall test metrics are saved to `results/test/overall_metrics_common.csv`, the four main paper figures to `figures/`, and tables as CSV files to `figures/tables/`. Context-ablation models, predictions, contribution estimates, bootstrap intervals and diagnostic figures are saved under `results/context_ablation/`; its `results/table_d1.csv` reproduces the Appendix D table and is also copied to `figures/tables/`. Stage 09 also copies the supplementary plots as PDF and PNG files to `figures/context_ablation/`: [context contributions](figures/context_ablation/context_contributions.png) and [all eight input combinations](figures/context_ablation/all_models_mae.png). Use `--output-dir path/to/new_run` to choose another new directory; existing runs are preserved.
 
-Allow approximately **5 minutes** to run the pipeline, excluding dependency installation and data downloading. Around **2 GiB of available RAM** and **1–2 GiB of free disk space** are recommended. No GPU, paid service, or API key is required. Runtime and resource use vary by machine.
+Allow approximately **7 minutes** to run the pipeline, including the context ablation and excluding dependency installation and data downloading. Around **2 GiB of available RAM** and **1–2 GiB of free disk space** are recommended. No GPU, paid service, or API key is required. Runtime and resource use vary by machine.
 
 ## Files and data
 
-The numbered scripts `code/01_*.py` through `code/09_*.py` cover data acquisition, preparation, training-set descriptive analysis, baselines, model selection, supplementary experiments, test evaluation, figures, and tables. Shared functions are in `code/common/`. Stages can also run individually in a run directory, in numerical order.
+The numbered scripts `code/01_*.py` through `code/10_*.py` cover data acquisition, preparation, training-set descriptive analysis, baselines, model selection, supplementary history and distance comparisons, test evaluation, context ablation, figures, and tables. Shared functions are in `code/common/`. Stages can also run individually in a run directory, in numerical order.
+
+To run only the supplementary context ablation against a completed main run:
+
+```text
+python code/08_context_ablation.py --run-dir path/to/completed_run --output-dir path/to/new_ablation
+```
+
+This single script contains fitting, evaluation, exact group Shapley allocation, 2,000 paired courier-cluster bootstrap replicates, figures, and table export. It retains both distances across all eight combinations of acceptance time, delivery area and order age, fixes Ridge at alpha 0.01, and reuses M4's tree parameters and 595 rounds without tuning or early stopping. The analysis is supplementary and does not alter main-model selection. Its intervals condition on the fitted models and observed dates. Use `--stage fit`, `--stage evaluate`, and `--stage analyze` in that order to run the steps separately with the same paths. Existing outputs are not overwritten.
 
 See [data/README.md](data/README.md) for the data source and acquisition instructions, and [data/license.txt](data/license.txt) for the terms. Raw data, order-level derived data, fitted models and run outputs are excluded from Git. This research was supported by data provided by Meituan.
 

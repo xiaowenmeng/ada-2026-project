@@ -20,8 +20,9 @@ STAGES = [
     "05_train_models.py",
     "06_supplementary.py",
     "07_evaluate.py",
-    "08_make_figures.py",
-    "09_make_tables.py",
+    "08_context_ablation.py",
+    "09_make_figures.py",
+    "10_make_tables.py",
 ]
 
 

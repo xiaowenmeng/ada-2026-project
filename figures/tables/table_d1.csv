@@ -1,0 +1,7 @@
+﻿Model,Context group,Removal loss (s),Average marginal contribution (s)
+Ridge,Acceptance time,"2.90 [2.46, 3.35]","3.00 [2.58, 3.44]"
+Ridge,Delivery area,"7.13 [6.01, 8.31]","7.27 [6.13, 8.46]"
+Ridge,Order age,"0.011 [-0.003, 0.025]","0.09 [0.03, 0.14]"
+LightGBM,Acceptance time,"25.55 [24.23, 26.87]","23.40 [22.16, 24.65]"
+LightGBM,Delivery area,"14.13 [12.95, 15.37]","12.15 [11.04, 13.31]"
+LightGBM,Order age,"1.28 [1.01, 1.57]","1.88 [1.63, 2.12]"

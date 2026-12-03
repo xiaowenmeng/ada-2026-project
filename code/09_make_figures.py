@@ -1,10 +1,11 @@
-"""Generate the four paper figures from analysis outputs.
+"""Generate the four main paper figures and copy context-ablation plots.
 
 OpenAI Codex assisted with implementation.
 """
 
 from pathlib import Path
 import argparse
+import shutil
 import pandas as pd
 import numpy as np
 import matplotlib
@@ -24,7 +25,13 @@ def main():
         default=OUT,
         help="Destination for the four English figure PDFs.",
     )
-    destination = parser.parse_args().output_dir.resolve()
+    parser.add_argument(
+        "--ablation-dir",
+        type=Path,
+        help="Stage 08 output directory; default: results/context_ablation.",
+    )
+    args = parser.parse_args()
+    destination = args.output_dir.resolve()
     destination.mkdir(parents=True, exist_ok=True)
     paths = [
         "results/exploration/duration_histogram.csv",
@@ -210,6 +217,16 @@ def main():
             ax.spines[["top", "right"]].set_visible(False)
             fig.savefig(destination / f"figure_{number}_{lang}.pdf")
             plt.close(fig)
+
+    ablation = args.ablation_dir or ROOT / "results/context_ablation"
+    supplementary = destination / "context_ablation"
+    supplementary.mkdir(parents=True, exist_ok=True)
+    for name in ["context_contributions", "all_models_mae"]:
+        for suffix in ["pdf", "png"]:
+            shutil.copy2(
+                ablation / "figures" / f"{name}.{suffix}",
+                supplementary / f"{name}.{suffix}",
+            )
 
 
 if __name__ == "__main__":
