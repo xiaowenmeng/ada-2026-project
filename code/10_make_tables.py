@@ -1,4 +1,4 @@
-"""Generate paper tables, including the supplementary context ablation.
+"""Generate all twelve paper tables from saved analysis results.
 
 OpenAI Codex assisted with implementation.
 """
@@ -89,7 +89,8 @@ def generate(destination, ablation_dir=None):
 
     configs = record("results/model_selection/selected_configs.json")
     rows = []
-    for name, c in configs.items():
+    for name in ["M1", "M2", "M3", "M4"]:
+        c = configs[name]
         settings = (
             "alpha=" + str(c["alpha"])
             if c["family"] == "Ridge"
@@ -100,9 +101,14 @@ def generate(destination, ablation_dir=None):
                 f"{name}: {c['family']}-{c['group']}",
                 settings,
                 c["best_iteration"] or "---",
+                f"{c['mae_minutes']:.3f}",
             ]
         )
-    write("table_4", ["Model", "Selected settings", "Rounds"], rows)
+    write(
+        "table_4",
+        ["Model", "Selected settings", "Rounds", "Validation MAE (min)"],
+        rows,
+    )
 
     overall = csv("results/test/overall_metrics_common.csv").set_index("method")
     labels = {
@@ -263,11 +269,21 @@ def generate(destination, ablation_dir=None):
         ],
         rows,
     )
+    daily_labels = {
+        **labels,
+        "D_fixed_M4": "D_fixed: LightGBM-D, fixed settings",
+    }
+    rows = [
+        [label, *[f'{daily.loc[(date, method), "mae_minutes"]:.3f}' for date in dates]]
+        for method, label in daily_labels.items()
+    ]
+    write("table_C3", ["Method", *dates], rows)
+
     ablation_dir = ablation_dir or ROOT / "results/context_ablation"
     pd.read_csv(ablation_dir / "results/table_d1.csv", dtype=str).to_csv(
         destination / "table_d1.csv", index=False, encoding="utf-8-sig"
     )
-    print(f"Generated eleven tables in {destination}")
+    print(f"Generated twelve tables in {destination}")
 
 
 if __name__ == "__main__":

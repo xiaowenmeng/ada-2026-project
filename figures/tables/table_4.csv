@@ -1,5 +1,5 @@
-﻿Model,Selected settings,Rounds
-M1: Ridge-D,alpha=0.01,---
-M2: LightGBM-D,"15 leaves, minimum leaf size 100, L2 penalty 1",190
-M3: Ridge-C,alpha=0.01,---
-M4: LightGBM-C,"31 leaves, minimum leaf size 300, L2 penalty 5",595
+﻿Model,Selected settings,Rounds,Validation MAE (min)
+M1: Ridge-D,alpha=0.01,---,6.712
+M2: LightGBM-D,"15 leaves, minimum leaf size 100, L2 penalty 1",190,6.659
+M3: Ridge-C,alpha=0.01,---,6.500
+M4: LightGBM-C,"31 leaves, minimum leaf size 300, L2 penalty 5",595,5.957

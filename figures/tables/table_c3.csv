@@ -1,0 +1,10 @@
+﻿Method,2022-10-23,2022-10-24
+Distance OLS,6.870,6.577
+Raw platform time,9.402,9.898
+Nonnegative platform time,9.387,9.880
+Constant-offset baseline,6.576,6.329
+M1: Ridge-D,6.870,6.577
+M2: LightGBM-D,6.821,6.526
+M3: Ridge-C,6.663,6.443
+M4: LightGBM-C,6.294,5.808
+"D_fixed: LightGBM-D, fixed settings",6.830,6.534
