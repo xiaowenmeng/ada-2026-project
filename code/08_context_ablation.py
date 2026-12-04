@@ -1017,7 +1017,6 @@ def make_figures(contributions, metrics):
         fontsize=9,
     )
     fig.tight_layout(rect=(0, 0.075, 1, 0.95))
-    fig.savefig(HERE / "figures/context_contributions.png", dpi=220)
     fig.savefig(HERE / "figures/context_contributions.pdf")
     plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.3), sharey=True)
@@ -1041,7 +1040,6 @@ def make_figures(contributions, metrics):
     axes[0].legend()
     fig.suptitle("All eight input combinations under fixed configurations")
     fig.tight_layout()
-    fig.savefig(HERE / "figures/all_models_mae.png", dpi=220)
     fig.savefig(HERE / "figures/all_models_mae.pdf")
     plt.close(fig)
 

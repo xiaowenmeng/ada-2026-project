@@ -1,4 +1,4 @@
-"""Generate the four main paper figures and copy context-ablation plots.
+"""Generate the four main paper figures and copy context-ablation PDFs.
 
 OpenAI Codex assisted with implementation.
 """
@@ -222,11 +222,10 @@ def main():
     supplementary = destination / "context_ablation"
     supplementary.mkdir(parents=True, exist_ok=True)
     for name in ["context_contributions", "all_models_mae"]:
-        for suffix in ["pdf", "png"]:
-            shutil.copy2(
-                ablation / "figures" / f"{name}.{suffix}",
-                supplementary / f"{name}.{suffix}",
-            )
+        shutil.copy2(
+            ablation / "figures" / f"{name}.pdf",
+            supplementary / f"{name}.pdf",
+        )
 
 
 if __name__ == "__main__":
