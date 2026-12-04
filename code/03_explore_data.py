@@ -92,10 +92,7 @@ def main():
         out / "hourly_counts.csv", index=False, encoding="utf-8-sig"
     )
     assert hourly.n.sum() == n
-    interpretations = []
-
-    caption = plot_hourly_counts(hourly, banner, plots / "hourly_counts.png")
-    interpretations.append(("hourly_counts.png", "每小时接单量", caption))
+    plot_hourly_counts(hourly, banner, plots / "hourly_counts.png")
 
     y = train.y_minutes
     upper = float(y.quantile(0.99))
@@ -140,10 +137,7 @@ def main():
     ax.legend()
     fig.suptitle(banner + " | Reference lines use ALL training targets", fontsize=9)
     save_figure(fig, plots / "duration_histogram.png", caption)
-    interpretations.append(("duration_histogram.png", "接单后剩余时长分布", caption))
-
-    caption = plot_hourly_duration(hourly, banner, plots / "hourly_duration.png")
-    interpretations.append(("hourly_duration.png", "每小时剩余时长", caption))
+    plot_hourly_duration(hourly, banner, plots / "hourly_duration.png")
 
     bin_specs = {
         "learned_from": "split==train only",
@@ -154,13 +148,10 @@ def main():
     }
     relations = []
     names = {
-        "courier_to_sender_km": (
-            "记录的骑手位置至商家距离",
-            "Recorded courier position to merchant distance",
-        ),
-        "sender_to_recipient_km": ("商家至客户距离", "Merchant to customer distance"),
+        "courier_to_sender_km": "Recorded courier position to merchant distance",
+        "sender_to_recipient_km": "Merchant to customer distance",
     }
-    for variable, (chinese, english) in names.items():
+    for variable, label in names.items():
         edges, relation = distance_bins(train, variable)
         relations.append(relation)
         bin_specs["variables"][variable] = {
@@ -169,10 +160,7 @@ def main():
             "missing_distance": int(train[variable].isna().sum()),
         }
         name = variable + "_duration.png"
-        caption = plot_distance_relation(
-            relation, chinese, english, banner, plots / name
-        )
-        interpretations.append((name, chinese + "与剩余时长", caption))
+        plot_distance_relation(relation, label, banner, plots / name)
     pd.concat(relations, ignore_index=True).to_csv(
         out / "distance_duration.csv", index=False, encoding="utf-8-sig"
     )

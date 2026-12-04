@@ -180,7 +180,7 @@ def plot_hourly_duration(hourly, banner, path):
     return caption
 
 
-def plot_distance_relation(relation, chinese, english, banner, path):
+def plot_distance_relation(relation, label, banner, path):
     import matplotlib.pyplot as plt
 
     x = relation.distance_median_km.to_numpy()
@@ -190,7 +190,7 @@ def plot_distance_relation(relation, chinese, english, banner, path):
         )
     first, last = relation.iloc[0], relation.iloc[-1]
     caption = (
-        f"{english}: the first and last bins have median durations of "
+        f"{label}: the first and last bins have median durations of "
         f"{first.median_minutes:.2f} and {last.median_minutes:.2f} minutes. "
         "The x-axis uses within-bin distance medians. P25–P75 is the sample interquartile range, "
         "not a confidence interval. N combines four days. Lines describe bins, not causal effects or route times."
@@ -207,7 +207,7 @@ def plot_distance_relation(relation, chinese, english, banner, path):
         label="P25–P75 (not a confidence interval)",
     )
     ax.set(
-        ylabel="Remaining duration (minutes)", title=english + " vs remaining duration"
+        ylabel="Remaining duration (minutes)", title=label + " vs remaining duration"
     )
     ax.legend()
     width = 0.55 * float(np.diff(x).min())
