@@ -4,12 +4,13 @@ OpenAI Codex assisted with implementation.
 """
 
 import argparse
-import hashlib
 from pathlib import Path
 import shutil
 import tempfile
 from urllib.request import urlopen
 import zipfile
+
+from common.io import file_digest
 
 ROOT = Path(__file__).resolve().parents[1]
 FILENAME = "all_waybill_info_meituan_0322.csv"
@@ -26,8 +27,7 @@ URL = (
 
 
 def verify(path):
-    with Path(path).open("rb") as stream:
-        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    digest = file_digest(path)
     if Path(path).stat().st_size != SIZE or digest != SHA256:
         raise ValueError(f"Data version mismatch: {path}; SHA-256={digest}")
 

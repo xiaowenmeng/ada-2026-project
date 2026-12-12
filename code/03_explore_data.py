@@ -4,7 +4,6 @@ OpenAI Codex assisted with implementation.
 """
 
 from pathlib import Path
-import hashlib
 import json
 import sys
 import time
@@ -18,6 +17,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
+from common.io import file_digest
 from common.exploration import (
     load_training_only,
     numeric_summary,
@@ -39,8 +39,7 @@ def main():
             "EDA output already exists; retained without overwriting."
         )
     source = ROOT / "data/processed/prepared_orders.csv.gz"
-    with source.open("rb") as f:
-        before = hashlib.file_digest(f, "sha256").hexdigest()
+    before = file_digest(source)
     # No exploration takes place before this helper has selected split==train.
     train = load_training_only(source)
     n = len(train)
@@ -187,8 +186,7 @@ def main():
     prior.to_csv(
         out / "prior_dispatch_description.csv", index=False, encoding="utf-8-sig"
     )
-    with source.open("rb") as f:
-        after = hashlib.file_digest(f, "sha256").hexdigest()
+    after = file_digest(source)
     assert before == after
     manifest = {
         "stage": 4,

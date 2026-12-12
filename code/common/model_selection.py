@@ -6,13 +6,10 @@ Library API references: LightGBM 3.3.3 train/Parameters documentation (see repor
 
 import numpy as np
 import pandas as pd
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from .data_preparation import FEATURE_GROUPS
 from .metrics import evaluate_methods
+from .preprocessing import fit_feature_preprocessor
 
 RIDGE_ALPHAS = [0.01, 0.1, 1.0, 10.0, 100.0]
 TREE_CANDIDATES = [(15, 100, 1), (31, 100, 1), (15, 300, 5), (31, 300, 5)]
@@ -23,39 +20,7 @@ def fit_preprocessor(train_features, group, family):
         raise ValueError(
             "Preprocessor input differs from the frozen feature whitelist."
         )
-    numerical = [name for name in FEATURE_GROUPS[group] if name != "area_id"]
-    steps = [("impute", SimpleImputer(strategy="median"))]
-    if family == "Ridge":
-        steps.append(("scale", StandardScaler()))
-    transformers = [("numeric", Pipeline(steps), numerical)]
-    if group in ("C", "H"):
-        transformers.append(
-            (
-                "area",
-                Pipeline(
-                    [
-                        (
-                            "impute",
-                            SimpleImputer(
-                                strategy="constant", fill_value="__missing__"
-                            ),
-                        ),
-                        (
-                            "onehot",
-                            OneHotEncoder(
-                                handle_unknown="ignore",
-                                sparse_output=False,
-                                dtype=np.float64,
-                            ),
-                        ),
-                    ]
-                ),
-                ["area_id"],
-            )
-        )
-    preprocessor = ColumnTransformer(transformers, remainder="drop", sparse_threshold=0)
-    transformed = preprocessor.fit_transform(train_features)
-    return preprocessor, np.asarray(transformed, dtype=float)
+    return fit_feature_preprocessor(train_features, family)
 
 
 def clipped_mae_evaluator(actual, expected_dataset):

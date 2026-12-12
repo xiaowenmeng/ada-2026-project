@@ -20,7 +20,6 @@ OpenAI Codex assisted with implementation and consolidation.
 from pathlib import Path
 import argparse
 from datetime import datetime, timezone
-import hashlib
 import itertools
 import json
 import os
@@ -41,11 +40,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from sklearn.compose import ColumnTransformer
-from sklearn.impute import SimpleImputer
 from sklearn.linear_model import Ridge
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ROOT
@@ -54,6 +49,8 @@ DATA = RUN / "data/processed/prepared_orders.csv.gz"
 sys.path.insert(0, str(ROOT / "code"))
 from common.metrics import evaluate_methods
 from common.data_preparation import FEATURE_GROUPS
+from common.io import file_digest as sha, read_json, write_json
+from common.preprocessing import fit_feature_preprocessor
 
 DISTANCE = ["courier_to_sender_km", "sender_to_recipient_km"]
 GROUPS = {
@@ -75,23 +72,6 @@ SCOPES = [
 
 def now():
     return datetime.now(timezone.utc).isoformat()
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
-
-
-def write_json(path, value):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
-        json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n",
-        encoding="utf-8",
-    )
-
-
-def sha(path):
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def csv(path, frame):
@@ -120,6 +100,8 @@ def required_inputs():
         RUN / "data/processed/test/test_predictions.csv.gz",
         ROOT / "code/common/metrics.py",
         ROOT / "code/common/data_preparation.py",
+        ROOT / "code/common/io.py",
+        ROOT / "code/common/preprocessing.py",
         Path(__file__).resolve(),
     ]
 
@@ -190,40 +172,10 @@ def load_split(names):
     return data.set_index("order_id")
 
 
-def fit_preprocessor(train, subset, family):
+def fit_ablation_preprocessor(train, subset, family):
     cols = features(subset)
     numeric = [name for name in cols if name != "area_id"]
-    steps = [("impute", SimpleImputer(strategy="median"))]
-    if family == "Ridge":
-        steps.append(("scale", StandardScaler()))
-    transformers = [("numeric", Pipeline(steps), numeric)]
-    if "R" in subset:
-        transformers.append(
-            (
-                "area",
-                Pipeline(
-                    [
-                        (
-                            "impute",
-                            SimpleImputer(
-                                strategy="constant", fill_value="__missing__"
-                            ),
-                        ),
-                        (
-                            "onehot",
-                            OneHotEncoder(
-                                handle_unknown="ignore",
-                                sparse_output=False,
-                                dtype=np.float64,
-                            ),
-                        ),
-                    ]
-                ),
-                ["area_id"],
-            )
-        )
-    prep = ColumnTransformer(transformers, remainder="drop", sparse_threshold=0)
-    transformed = np.asarray(prep.fit_transform(train[cols]), dtype=float)
+    prep, transformed = fit_feature_preprocessor(train[cols], family)
     numeric_prep = prep.named_transformers_["numeric"]
     check(
         f"{model_id(family, subset)}_training_only_imputation",
@@ -276,7 +228,7 @@ def fit_one(train, validation, family, subset, params):
     name = model_id(family, subset)
     started = time.perf_counter()
     print(f"START {name}: {features(subset)}", flush=True)
-    prep, x = fit_preprocessor(train, subset, family)
+    prep, x = fit_ablation_preprocessor(train, subset, family)
     xv = np.asarray(prep.transform(validation[features(subset)]), dtype=float)
     check(name + "_finite_inputs", np.isfinite(x).all() and np.isfinite(xv).all())
     fit_started = time.perf_counter()

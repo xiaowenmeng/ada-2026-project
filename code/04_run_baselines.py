@@ -4,7 +4,6 @@ OpenAI Codex assisted with implementation.
 """
 
 from pathlib import Path
-import hashlib
 import json
 import os
 import platform
@@ -20,6 +19,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
+from common.io import file_digest
 from common.baselines import fit_distance_ols, predict_distance_ols
 from common.data_preparation import FEATURE_GROUPS
 from common.metrics import evaluate_methods, finalize_predictions
@@ -34,8 +34,7 @@ def main():
         raise FileExistsError(
             "Existing baseline artifacts retained; no overwrite or automatic rerun."
         )
-    with source.open("rb") as f:
-        input_hash = hashlib.file_digest(f, "sha256").hexdigest()
+    input_hash = file_digest(source)
     preparation = json.loads(
         (ROOT / "results/preparation_manifest.json").read_text(encoding="utf-8")
     )
@@ -204,11 +203,7 @@ def main():
             for name in features
         ),
     )
-    with source.open("rb") as f:
-        check(
-            "processed_input_unchanged",
-            hashlib.file_digest(f, "sha256").hexdigest() == input_hash,
-        )
+    check("processed_input_unchanged", file_digest(source) == input_hash)
 
     # Row-level validation records remain local in the already ignored folder.
     local = pd.DataFrame(
@@ -249,9 +244,7 @@ def main():
     run = {
         "stage": 6,
         "source_sha256": input_hash,
-        "metrics_source_sha256": hashlib.sha256(
-            (ROOT / "code/common/metrics.py").read_bytes()
-        ).hexdigest(),
+        "metrics_source_sha256": file_digest(ROOT / "code/common/metrics.py"),
         "features": features,
         "fit_split": "train",
         "fit_rows": len(train),

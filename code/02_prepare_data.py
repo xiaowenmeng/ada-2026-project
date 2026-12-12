@@ -4,7 +4,6 @@ OpenAI Codex assisted with implementation.
 """
 
 from pathlib import Path
-import hashlib
 import json
 import sys
 import time
@@ -14,6 +13,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "code"))
+from common.io import file_digest
 from common.data_preparation import (
     EARTH_RADIUS_KM,
     FEATURE_GROUPS,
@@ -36,8 +36,7 @@ def main():
         raise FileExistsError(
             "Existing prepared output retained. Review it before a rerun; no overwrite performed."
         )
-    with source.open("rb") as f:
-        original_hash = hashlib.file_digest(f, "sha256").hexdigest()
+    original_hash = file_digest(source)
     raw = pd.read_csv(source)
     # Retain the original blank export column under its pandas name; not an input.
     data = raw.copy()
@@ -308,11 +307,7 @@ def main():
         len(raw) == sum(row["excluded"] for row in flow) + len(data),
     )
     check("exclusive_exclusion_reasons", int(reasons.eq("retained").sum()) == len(data))
-    with source.open("rb") as f:
-        check(
-            "raw_sha256_unchanged",
-            hashlib.file_digest(f, "sha256").hexdigest() == original_hash,
-        )
+    check("raw_sha256_unchanged", file_digest(source) == original_hash)
 
     summary_rows, missing_rows = [], []
     feature_cols = FEATURE_GROUPS["H"]
@@ -380,9 +375,7 @@ def main():
     manifest = {
         "stage": 3,
         "source_sha256": original_hash,
-        "prepared_sha256": hashlib.sha256(
-            (output / "prepared_orders.csv.gz").read_bytes()
-        ).hexdigest(),
+        "prepared_sha256": file_digest(output / "prepared_orders.csv.gz"),
         "coordinate_divisor": 1000000,
         "earth_radius_km": EARTH_RADIUS_KM,
         "timezone": "Asia/Shanghai",
