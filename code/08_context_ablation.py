@@ -13,8 +13,6 @@ Run all stages (after the main pipeline's stage 07):
 Use --output-dir for a separate, new destination. With saved outputs, run
 --stage fit, --stage evaluate and --stage analyze in that order. This is a
 post-hoc supplementary experiment; it does not select or change the main model.
-
-OpenAI Codex assisted with implementation and consolidation.
 """
 
 from pathlib import Path

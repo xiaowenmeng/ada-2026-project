@@ -1,7 +1,4 @@
-"""Select Ridge and LightGBM configurations using validation MAE.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Select Ridge and LightGBM configurations using validation MAE."""
 
 from pathlib import Path
 import json

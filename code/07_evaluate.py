@@ -1,7 +1,4 @@
-"""Evaluate saved models and baselines on the two held-out dates.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Evaluate saved models and baselines on the two held-out dates."""
 
 from pathlib import Path
 import hashlib

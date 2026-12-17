@@ -1,7 +1,4 @@
-"""Training-only descriptive helpers; no model fitting or feature changes.
-
-OpenAI Codex generated these helpers for the author's stage-4 EDA request.
-"""
+"""Training-only descriptive helpers; no model fitting or feature changes."""
 
 from pathlib import Path
 import textwrap

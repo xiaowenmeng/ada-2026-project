@@ -1,7 +1,4 @@
-"""Fit distance OLS on training orders and evaluate validation baselines.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Fit distance OLS on training orders and evaluate validation baselines."""
 
 from pathlib import Path
 import json

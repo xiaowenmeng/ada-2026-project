@@ -1,7 +1,4 @@
-"""Generate the four main paper figures and copy context-ablation PDFs.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Generate the four main paper figures and copy context-ablation PDFs."""
 
 from pathlib import Path
 import argparse

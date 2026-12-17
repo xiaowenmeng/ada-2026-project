@@ -1,7 +1,4 @@
-"""Training-only preprocessing shared by model selection and context ablation.
-
-OpenAI Codex assisted with implementation and consolidation.
-"""
+"""Training-only preprocessing shared by model selection and context ablation."""
 
 import numpy as np
 from sklearn.compose import ColumnTransformer

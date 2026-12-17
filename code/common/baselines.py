@@ -1,7 +1,4 @@
-"""Small distance-only OLS helpers, no regularization or calibration.
-
-OpenAI Codex generated these functions for the author's stage-6 baseline run.
-"""
+"""Small distance-only OLS helpers, no regularization or calibration."""
 
 import numpy as np
 import pandas as pd

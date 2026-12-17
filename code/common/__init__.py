@@ -1,1 +1,1 @@
-"""Shared analysis functions. OpenAI Codex assisted with implementation."""
+"""Shared analysis functions."""

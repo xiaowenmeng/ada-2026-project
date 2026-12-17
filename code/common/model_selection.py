@@ -1,6 +1,5 @@
 """Train-only preprocessing and clipped-MAE LightGBM callback for M1--M4.
 
-OpenAI Codex generated this code for the author's fixed stage-7 protocol.
 Library API references: LightGBM 3.3.3 train/Parameters documentation (see report).
 """
 

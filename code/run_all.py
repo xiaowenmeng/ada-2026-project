@@ -1,6 +1,6 @@
 """Run data preparation, training, evaluation, figures and tables in order.
 
-OpenAI Codex assisted with implementation. Each stage can also run separately.
+Each stage can also run separately.
 """
 
 import argparse

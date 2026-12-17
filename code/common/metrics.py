@@ -1,7 +1,4 @@
-"""Minute-based, aligned-order evaluation; no data loading or model fitting.
-
-OpenAI Codex generated these functions for the author's stage-5 metric checks.
-"""
+"""Minute-based, aligned-order evaluation; no data loading or model fitting."""
 
 import hashlib
 

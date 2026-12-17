@@ -1,7 +1,4 @@
-"""Small file helpers shared by analysis stages.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Small file helpers shared by analysis stages."""
 
 import hashlib
 import json

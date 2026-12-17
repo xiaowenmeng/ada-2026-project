@@ -1,7 +1,4 @@
-"""Obtain and checksum-verify the official Meituan export.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Obtain and checksum-verify the official Meituan export."""
 
 import argparse
 from pathlib import Path

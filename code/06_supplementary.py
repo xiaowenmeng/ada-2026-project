@@ -1,7 +1,4 @@
-"""Fit fixed-setting supplementary models and a training-only platform offset.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Fit fixed-setting supplementary models and a training-only platform offset."""
 
 from pathlib import Path
 import json

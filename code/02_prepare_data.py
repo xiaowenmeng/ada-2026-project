@@ -1,7 +1,4 @@
-"""Clean delivery records, construct features, and split by acceptance date.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Clean delivery records, construct features, and split by acceptance date."""
 
 from pathlib import Path
 import json

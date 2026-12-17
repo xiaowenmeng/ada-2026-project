@@ -1,7 +1,4 @@
-"""Compute descriptive statistics using training orders only.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Compute descriptive statistics using training orders only."""
 
 from pathlib import Path
 import json

@@ -1,6 +1,5 @@
 """Deterministic preparation helpers; no fitted transforms or estimators.
 
-OpenAI Codex generated these functions for the author's staged ADA project.
 Field semantics: data/README.md; coordinate scale chosen by the author.
 """
 

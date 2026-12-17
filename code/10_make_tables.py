@@ -1,7 +1,4 @@
-"""Generate all twelve paper tables from saved analysis results.
-
-OpenAI Codex assisted with implementation.
-"""
+"""Generate all twelve paper tables from saved analysis results."""
 
 import argparse
 from pathlib import Path
